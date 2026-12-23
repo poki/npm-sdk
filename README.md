@@ -82,6 +82,14 @@ If the Poki SDK script is not loaded, this package will throw `PokiSDK not loade
 - `movePill(topPercent: number, topPx: number): void`
 - `showLeaderboard(id?: number | null | false): void`
 
+### Visual Viewport
+
+- `getVisualViewport(): PokiVisualViewport | null`
+- `onVisualViewportChange(callback: (viewport: PokiVisualViewport) => void): () => void`
+
+`getVisualViewport()` returns `null` until the SDK knows which part of your game is visible.
+`onVisualViewportChange()` calls your callback as soon as the viewport is available and whenever it changes. Call the returned function to unsubscribe.
+
 ### Analytics, Tracking, and Errors
 
 - `measure(category: MeasureCategory, what: string, action: MeasureAction): void`
@@ -110,6 +118,7 @@ If the Poki SDK script is not loaded, this package will throw `PokiSDK not loade
 
 - `InitOptions`: `debug?: boolean`, `logging?: boolean`, `submitScore?: (fn: (leaderboard: string, score: number) => void) => void`
 - `User`: `username: string`, `avatarUrl: string`, `optedIn: boolean`
+- `PokiVisualViewport`: `width: number`, `height: number`, `offsetTop: number`, `offsetLeft: number`, `scale: number`, `keyboardHeight: number`, `safeArea: { top: number, right: number, bottom: number, left: number }`
 - `RewardedBreakSize`: `'small' | 'medium' | 'large'`
 - `RewardedBreakParams`: `onStart?: () => void`, `size?: RewardedBreakSize`
 - `MeasureCategory`: `'achievement' | 'booster' | 'boss' | 'button' | 'checkpoint' | 'cosmetic' | 'death' | 'drawing' | 'economy' | 'enemy' | 'hint' | 'item' | 'level' | 'mode' | 'pet' | 'player' | 'powerup' | 'puzzle' | 'quest' | 'round' | 'skip-level' | 'stage' | 'tutorial' | 'upgrade' | 'wave' | 'world' | string`

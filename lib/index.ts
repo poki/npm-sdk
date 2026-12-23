@@ -16,6 +16,21 @@ interface DeviceInfo {
 	category: DeviceCategory;
 }
 
+interface PokiVisualViewport {
+	width: number;
+	height: number;
+	offsetTop: number;
+	offsetLeft: number;
+	scale: number;
+	keyboardHeight: number;
+	safeArea: {
+		top: number;
+		right: number;
+		bottom: number;
+		left: number;
+	};
+}
+
 type MeasureCategory =
 	| 'achievement'
 	| 'booster'
@@ -70,6 +85,10 @@ interface PokiSDKGlobal {
 	getURLParam: (key: string) => string;
 	getLanguage: () => string;
 	getDeviceInfo: () => DeviceInfo;
+	getVisualViewport: () => PokiVisualViewport | null;
+	onVisualViewportChange: (
+		callback: (viewport: PokiVisualViewport) => void
+	) => () => void;
 	getUser: () => Promise<User | null>;
 	getToken: () => Promise<string | null>;
 	login: () => Promise<void>;
@@ -140,6 +159,14 @@ const PokiSDK = {
 	},
 	getDeviceInfo(): DeviceInfo {
 		return getPokiSDK().getDeviceInfo();
+	},
+	getVisualViewport(): PokiVisualViewport | null {
+		return getPokiSDK().getVisualViewport();
+	},
+	onVisualViewportChange(
+		callback: (viewport: PokiVisualViewport) => void
+	): () => void {
+		return getPokiSDK().onVisualViewportChange(callback);
 	},
 	getUser(): Promise<User | null> {
 		return getPokiSDK().getUser();
