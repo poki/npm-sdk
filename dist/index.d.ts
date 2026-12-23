@@ -13,6 +13,20 @@ type DeviceCategory = 'mobile' | 'tablet' | 'desktop';
 interface DeviceInfo {
     category: DeviceCategory;
 }
+interface PokiVisualViewport {
+    width: number;
+    height: number;
+    offsetTop: number;
+    offsetLeft: number;
+    scale: number;
+    keyboardHeight: number;
+    safeArea: {
+        top: number;
+        right: number;
+        bottom: number;
+        left: number;
+    };
+}
 type MeasureCategory = 'achievement' | 'booster' | 'boss' | 'button' | 'checkpoint' | 'cosmetic' | 'death' | 'drawing' | 'economy' | 'enemy' | 'hint' | 'item' | 'level' | 'mode' | 'pet' | 'player' | 'powerup' | 'puzzle' | 'quest' | 'round' | 'skip-level' | 'stage' | 'tutorial' | 'upgrade' | 'wave' | 'world' | string;
 type MeasureAction = 'start' | 'complete' | 'fail' | 'visible' | 'interact' | string;
 interface RewardedBreakParams {
@@ -31,6 +45,8 @@ declare const PokiSDK: {
     getURLParam(key: string): string;
     getLanguage(): string;
     getDeviceInfo(): DeviceInfo;
+    getVisualViewport(): PokiVisualViewport | null;
+    onVisualViewportChange(callback: (viewport: PokiVisualViewport) => void): () => void;
     getUser(): Promise<User | null>;
     getToken(): Promise<string | null>;
     login(): Promise<void>;
