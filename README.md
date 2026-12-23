@@ -51,6 +51,9 @@ If the Poki SDK script is not loaded, this package will throw `PokiSDK not loade
 - `gameLoadingFinished(): void`
 - `gameplayStart(): void`
 - `gameplayStop(): void`
+- `updateGameAndReload(): void`
+
+`updateGameAndReload()` reloads the game if the active version differs from the one currently running.
 
 ### Commercial Breaks (see [documentation](https://sdk.poki.com/html5.html#4-implement-commercialbreak) for details)
 

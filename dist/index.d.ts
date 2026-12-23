@@ -39,6 +39,7 @@ declare const PokiSDK: {
     gameLoadingFinished(): void;
     gameplayStart(): void;
     gameplayStop(): void;
+    updateGameAndReload(): void;
     setDebug(toggle?: boolean): void;
     setLogging(toggle: boolean): void;
     enableEventTracking(): void;
