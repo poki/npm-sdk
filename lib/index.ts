@@ -97,6 +97,7 @@ interface PokiSDKGlobal {
 	gameLoadingFinished: () => void;
 	gameplayStart: () => void;
 	gameplayStop: () => void;
+	updateGameAndReload: () => void;
 	setDebug: (toggle?: boolean) => void;
 	setLogging: (toggle: boolean) => void;
 	enableEventTracking: () => void;
@@ -190,6 +191,9 @@ const PokiSDK = {
 	},
 	gameplayStop(): void {
 		getPokiSDK().gameplayStop();
+	},
+	updateGameAndReload(): void {
+		getPokiSDK().updateGameAndReload();
 	},
 	setDebug(toggle?: boolean): void {
 		getPokiSDK().setDebug(toggle);
